@@ -46,16 +46,16 @@ flake8
 ## Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](https://github.com/user-attachments/assets/f0e31f60-31c2-464c-804c-1455bb22ab0a)
 
 ### Tasks
-![Tasks](screenshots/tasks.png)
+![Tasks](https://github.com/user-attachments/assets/8d0ada04-5c51-4c0a-b1fc-98bbfbef9397)
 
 ### Workers
-![Workers](screenshots/workers.png)
+![Workers](https://github.com/user-attachments/assets/ffd4f33d-4fec-4390-a594-bb09c7c1fe24)
 
 ### Positions
-![Positions](screenshots/positions.png)
+![Positions](https://github.com/user-attachments/assets/315f3faf-47e1-4529-8954-0611d83dd283)
 
 ### Task types
-![Task types](screenshots/task-types.png)
+![Task types](https://github.com/user-attachments/assets/170d97a1-52dc-4309-8272-dc5f0d736a9b)

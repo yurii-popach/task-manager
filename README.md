@@ -8,7 +8,7 @@ A Django web application for managing tasks in an IT company: workers, positions
 - Login and logout
 - Lists and detail pages for tasks, workers, positions and task types
 - Create, update and delete for tasks, workers, positions and task types
-- Search and filtering
+- Search tasks by name
 - Django admin panel
 
 ## Tech stack
@@ -42,3 +42,20 @@ Open http://127.0.0.1:8000/ in your browser.
 python manage.py test
 flake8
 ```
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Tasks
+![Tasks](screenshots/tasks.png)
+
+### Workers
+![Workers](screenshots/workers.png)
+
+### Positions
+![Positions](screenshots/positions.png)
+
+### Task types
+![Task types](screenshots/task-types.png)

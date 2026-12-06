@@ -24,6 +24,8 @@ class TaskType(models.Model):
 
 
 class Worker(AbstractUser):
+    # Position is optional: a worker can exist without one, and deleting
+    # a position keeps its workers (SET_NULL).
     position = models.ForeignKey(
         Position,
         on_delete=models.SET_NULL,
@@ -56,9 +58,10 @@ class Task(models.Model):
         choices=Priority.choices,
         default=Priority.MEDIUM,
     )
+    # PROTECT: a task type that is used by tasks cannot be deleted.
     task_type = models.ForeignKey(
         TaskType,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name="tasks",
     )
     assignees = models.ManyToManyField(

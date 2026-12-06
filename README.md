@@ -16,7 +16,14 @@ A Django web application for managing tasks in an IT company: workers, positions
 - Python 3.13+
 - Django
 - SQLite
-- HTML, CSS (custom templates)
+- HTML, CSS (Bootstrap 4, django-crispy-forms, custom templates)
 - flake8 for code style
 
 ## Getting started
+
+1. **Clone the repository**
+
+   ```bash
+   git clone [https://github.com/yurii-popach/task-manager.git](https://github.com/yurii-popach/task-manager.git)
+   cd task-manager
+   

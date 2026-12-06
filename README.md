@@ -23,5 +23,5 @@ A Django web application for managing tasks in an IT company: workers, positions
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/yurii-popach/task-manager.git](https://github.com/yurii-popach/task-manager.git)
+   git clone https://github.com/yurii-popach/task-manager.git
    cd task-manager

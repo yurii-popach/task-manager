@@ -18,14 +18,22 @@
       <dl class="row mb-0">
         <dt class="col-sm-3">Status</dt>
         <dd class="col-sm-9">
-          <form method="post" action="{% url 'tasks:task-toggle' pk=task.pk %}" class="d-inline">
-            {% csrf_token %}
-            {% if task.is_completed %}
-              <button type="submit" class="btn btn-sm btn-success">Completed (click to reopen)</button>
-            {% else %}
-              <button type="submit" class="btn btn-sm btn-warning">In Progress (click to complete)</button>
-            {% endif %}
-          </form>
+          {% if task.is_completed %}
+            <span class="badge badge-success mr-2">Completed</span>
+          {% else %}
+            <span class="badge badge-warning mr-2">In Progress</span>
+          {% endif %}
+
+          {% if user.is_staff or user in task.assignees.all %}
+            <form method="post" action="{% url 'tasks:task-toggle' pk=task.pk %}" class="d-inline">
+              {% csrf_token %}
+              {% if task.is_completed %}
+                <button type="submit" class="btn btn-sm btn-outline-success">Click to reopen</button>
+              {% else %}
+                <button type="submit" class="btn btn-sm btn-outline-warning">Click to complete</button>
+              {% endif %}
+            </form>
+          {% endif %}
         </dd>
 
         <dt class="col-sm-3">Task Type</dt>

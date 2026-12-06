@@ -1,6 +1,8 @@
+from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import Count, Q
+from django.core.exceptions import PermissionDenied
+from django.db.models import Count, ProtectedError, Q
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
@@ -90,6 +92,9 @@ class TaskDeleteView(LoginRequiredMixin, DeleteView):
 class TaskToggleStatusView(LoginRequiredMixin, View):
     def post(self, request: HttpRequest, pk: int) -> HttpResponse:
         task = get_object_or_404(Task, pk=pk)
+        is_assignee = task.assignees.filter(pk=request.user.pk).exists()
+        if not (request.user.is_staff or is_assignee):
+            raise PermissionDenied
         task.is_completed = not task.is_completed
         task.save(update_fields=["is_completed"])
         return redirect("tasks:task-list")
@@ -138,13 +143,13 @@ class PositionListView(LoginRequiredMixin, ListView):
 
 class PositionCreateView(LoginRequiredMixin, CreateView):
     model = Position
-    fields = "__all__"
+    fields = ["name"]
     success_url = reverse_lazy("tasks:position-list")
 
 
 class PositionUpdateView(LoginRequiredMixin, UpdateView):
     model = Position
-    fields = "__all__"
+    fields = ["name"]
     success_url = reverse_lazy("tasks:position-list")
 
 
@@ -160,16 +165,26 @@ class TaskTypeListView(LoginRequiredMixin, ListView):
 
 class TaskTypeCreateView(LoginRequiredMixin, CreateView):
     model = TaskType
-    fields = "__all__"
+    fields = ["name"]
     success_url = reverse_lazy("tasks:task-type-list")
 
 
 class TaskTypeUpdateView(LoginRequiredMixin, UpdateView):
     model = TaskType
-    fields = "__all__"
+    fields = ["name"]
     success_url = reverse_lazy("tasks:task-type-list")
 
 
 class TaskTypeDeleteView(LoginRequiredMixin, DeleteView):
     model = TaskType
     success_url = reverse_lazy("tasks:task-type-list")
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except ProtectedError:
+            messages.error(
+                self.request,
+                "Cannot delete this task type: it is used by tasks.",
+            )
+            return redirect("tasks:task-type-list")

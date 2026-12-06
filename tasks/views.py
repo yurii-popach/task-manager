@@ -92,7 +92,7 @@ class TaskToggleStatusView(LoginRequiredMixin, View):
         task = get_object_or_404(Task, pk=pk)
         task.is_completed = not task.is_completed
         task.save(update_fields=["is_completed"])
-        return redirect(request.META.get("HTTP_REFERER", "tasks:task-list"))
+        return redirect("tasks:task-list")
 
 
 class WorkerListView(LoginRequiredMixin, ListView):

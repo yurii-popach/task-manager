@@ -1,0 +1,105 @@
+[
+{
+  "model": "tasks.position",
+  "pk": 1,
+  "fields": {
+    "name": "Developer"
+  }
+},
+{
+  "model": "tasks.position",
+  "pk": 2,
+  "fields": {
+    "name": "Designer"
+  }
+},
+{
+  "model": "tasks.position",
+  "pk": 3,
+  "fields": {
+    "name": "QA Engineer"
+  }
+},
+{
+  "model": "tasks.tasktype",
+  "pk": 1,
+  "fields": {
+    "name": "Bug"
+  }
+},
+{
+  "model": "tasks.tasktype",
+  "pk": 2,
+  "fields": {
+    "name": "Feature"
+  }
+},
+{
+  "model": "tasks.tasktype",
+  "pk": 3,
+  "fields": {
+    "name": "Refactoring"
+  }
+},
+{
+  "model": "tasks.task",
+  "pk": 1,
+  "fields": {
+    "name": "Fix login bug",
+    "description": "Users cannot log in with a valid password",
+    "deadline": "2026-12-28T20:17:00Z",
+    "is_completed": true,
+    "priority": "medium",
+    "task_type": 1,
+    "assignees": [
+      1
+    ]
+  }
+},
+{
+  "model": "tasks.task",
+  "pk": 2,
+  "fields": {
+    "name": "Add task filters",
+    "description": "Add search by task name on the tasks list page",
+    "deadline": "2026-12-10T20:22:00Z",
+    "is_completed": false,
+    "priority": "medium",
+    "task_type": 2,
+    "assignees": [
+      2
+    ]
+  }
+},
+{
+  "model": "tasks.task",
+  "pk": 3,
+  "fields": {
+    "name": "Refactor views",
+    "description": "Optimize class-based views and simplify queryset logic",
+    "deadline": "2026-12-16T20:24:00Z",
+    "is_completed": false,
+    "priority": "medium",
+    "task_type": 3,
+    "assignees": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "tasks.task",
+  "pk": 4,
+  "fields": {
+    "name": "Write README",
+    "description": "Add setup instructions, features list, and project screenshots",
+    "deadline": "2026-12-30T20:27:00Z",
+    "is_completed": true,
+    "priority": "high",
+    "task_type": 2,
+    "assignees": [
+      1
+    ]
+  }
+}
+]

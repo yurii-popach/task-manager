@@ -3,22 +3,21 @@ from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
-    help = "Create a demo user if it does not already exist"
+    help = "Create or update test user 'user' with password 'user12345'"
 
     def handle(self, *args, **options):
         user_model = get_user_model()
         username = "user"
         password = "user12345"
 
-        if not user_model.objects.filter(username=username).exists():
-            user_model.objects.create_user(
-                username=username,
-                password=password,
-            )
-            self.stdout.write(
-                self.style.SUCCESS(f'Created user "{username}"')
-            )
+        user, created = user_model.objects.get_or_create(
+            username=username,
+            defaults={"email": "user@example.com"},
+        )
+        user.set_password(password)
+        user.save()
+
+        if created:
+            self.stdout.write(self.style.SUCCESS(f"Created test user '{username}'"))
         else:
-            self.stdout.write(
-                self.style.WARNING(f'User "{username}" already exists')
-            )
+            self.stdout.write(self.style.SUCCESS(f"Updated test user '{username}'"))

@@ -2,6 +2,11 @@
 
 A Django web application for managing tasks in an IT company: workers, positions, task types and tasks.
 
+## Live Demo
+
+- **Live URL:** https://task-manager-1jte.onrender.com
+- **Test account:** `user` / `user12345`
+
 ## Features
 
 - Dashboard with task, worker, position and task type counters and a page visit counter
@@ -19,6 +24,7 @@ A Django web application for managing tasks in an IT company: workers, positions
 - Python 3.13+
 - Django
 - SQLite
+- Gunicorn & WhiteNoise
 - Bootstrap 4, django-crispy-forms and custom HTML/CSS templates
 - flake8 for code style
 
@@ -31,7 +37,7 @@ Python 3.13 or newer and Git.
 ### Step 1. Clone the repository
 
 ```
-git clone https://github.com/yurii-popach/task-manager.git
+git clone [https://github.com/yurii-popach/task-manager.git](https://github.com/yurii-popach/task-manager.git)
 cd task-manager
 ```
 

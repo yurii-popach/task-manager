@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -255,3 +256,12 @@ class TaskManagerTests(TestCase):
         self.assertEqual(response.status_code, 403)
         self.task.refresh_from_db()
         self.assertFalse(self.task.is_completed)
+
+
+class DemoFixtureTests(TestCase):
+    def test_demo_data_loads(self):
+        call_command("loaddata", "demo_data", verbosity=0)
+        self.assertEqual(Task.objects.count(), 6)
+        self.assertEqual(Position.objects.count(), 3)
+        self.assertEqual(TaskType.objects.count(), 3)
+        self.assertEqual(Worker.objects.count(), 3)

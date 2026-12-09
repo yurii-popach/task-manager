@@ -1,105 +1,134 @@
 [
-{
-  "model": "tasks.position",
-  "pk": 1,
-  "fields": {
-    "name": "Developer"
+  {"model": "tasks.position", "pk": 1, "fields": {"name": "Developer"}},
+  {"model": "tasks.position", "pk": 2, "fields": {"name": "Designer"}},
+  {"model": "tasks.position", "pk": 3, "fields": {"name": "QA Engineer"}},
+  {"model": "tasks.tasktype", "pk": 1, "fields": {"name": "Bug"}},
+  {"model": "tasks.tasktype", "pk": 2, "fields": {"name": "Feature"}},
+  {"model": "tasks.tasktype", "pk": 3, "fields": {"name": "Refactoring"}},
+  {
+    "model": "tasks.worker",
+    "pk": 101,
+    "fields": {
+      "password": "!",
+      "username": "itachi.uchiha",
+      "first_name": "Itachi",
+      "last_name": "Uchiha",
+      "email": "itachi.uchiha@example.com",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T09:00:00Z",
+      "position": 1
+    }
+  },
+  {
+    "model": "tasks.worker",
+    "pk": 102,
+    "fields": {
+      "password": "!",
+      "username": "sasuke.uchiha",
+      "first_name": "Sasuke",
+      "last_name": "Uchiha",
+      "email": "sasuke.uchiha@example.com",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T09:00:00Z",
+      "position": 2
+    }
+  },
+  {
+    "model": "tasks.worker",
+    "pk": 103,
+    "fields": {
+      "password": "!",
+      "username": "madara.uchiha",
+      "first_name": "Madara",
+      "last_name": "Uchiha",
+      "email": "madara.uchiha@example.com",
+      "is_staff": false,
+      "is_superuser": false,
+      "is_active": true,
+      "date_joined": "2026-12-01T09:00:00Z",
+      "position": 3
+    }
+  },
+  {
+    "model": "tasks.task",
+    "pk": 1,
+    "fields": {
+      "name": "Fix login bug",
+      "description": "Users cannot log in with a valid password.",
+      "deadline": "2027-02-10T18:00:00Z",
+      "is_completed": true,
+      "priority": "high",
+      "task_type": 1,
+      "assignees": [101]
+    }
+  },
+  {
+    "model": "tasks.task",
+    "pk": 2,
+    "fields": {
+      "name": "Add task filters",
+      "description": "Filter the task list by status and priority.",
+      "deadline": "2027-02-15T18:00:00Z",
+      "is_completed": false,
+      "priority": "medium",
+      "task_type": 2,
+      "assignees": [101, 102]
+    }
+  },
+  {
+    "model": "tasks.task",
+    "pk": 3,
+    "fields": {
+      "name": "Redesign dashboard",
+      "description": "Update the dashboard cards and spacing.",
+      "deadline": "2027-02-20T18:00:00Z",
+      "is_completed": false,
+      "priority": "low",
+      "task_type": 2,
+      "assignees": [102]
+    }
+  },
+  {
+    "model": "tasks.task",
+    "pk": 4,
+    "fields": {
+      "name": "Refactor views",
+      "description": "Move repeated queryset logic into helper methods.",
+      "deadline": "2027-03-01T18:00:00Z",
+      "is_completed": false,
+      "priority": "medium",
+      "task_type": 3,
+      "assignees": [101, 103]
+    }
+  },
+  {
+    "model": "tasks.task",
+    "pk": 5,
+    "fields": {
+      "name": "Write test plan",
+      "description": "Describe test cases for the main user flows.",
+      "deadline": "2027-02-05T18:00:00Z",
+      "is_completed": true,
+      "priority": "urgent",
+      "task_type": 2,
+      "assignees": [103]
+    }
+  },
+  {
+    "model": "tasks.task",
+    "pk": 6,
+    "fields": {
+      "name": "Check mobile layout",
+      "description": "Verify the sidebar layout on small screens.",
+      "deadline": "2027-03-10T18:00:00Z",
+      "is_completed": false,
+      "priority": "high",
+      "task_type": 1,
+      "assignees": [102, 103]
+    }
   }
-},
-{
-  "model": "tasks.position",
-  "pk": 2,
-  "fields": {
-    "name": "Designer"
-  }
-},
-{
-  "model": "tasks.position",
-  "pk": 3,
-  "fields": {
-    "name": "QA Engineer"
-  }
-},
-{
-  "model": "tasks.tasktype",
-  "pk": 1,
-  "fields": {
-    "name": "Bug"
-  }
-},
-{
-  "model": "tasks.tasktype",
-  "pk": 2,
-  "fields": {
-    "name": "Feature"
-  }
-},
-{
-  "model": "tasks.tasktype",
-  "pk": 3,
-  "fields": {
-    "name": "Refactoring"
-  }
-},
-{
-  "model": "tasks.task",
-  "pk": 1,
-  "fields": {
-    "name": "Fix login bug",
-    "description": "Users cannot log in with a valid password",
-    "deadline": "2026-12-28T20:17:00Z",
-    "is_completed": true,
-    "priority": "medium",
-    "task_type": 1,
-    "assignees": [
-      1
-    ]
-  }
-},
-{
-  "model": "tasks.task",
-  "pk": 2,
-  "fields": {
-    "name": "Add task filters",
-    "description": "Add search by task name on the tasks list page",
-    "deadline": "2026-12-10T20:22:00Z",
-    "is_completed": false,
-    "priority": "medium",
-    "task_type": 2,
-    "assignees": [
-      2
-    ]
-  }
-},
-{
-  "model": "tasks.task",
-  "pk": 3,
-  "fields": {
-    "name": "Refactor views",
-    "description": "Optimize class-based views and simplify queryset logic",
-    "deadline": "2026-12-16T20:24:00Z",
-    "is_completed": false,
-    "priority": "medium",
-    "task_type": 3,
-    "assignees": [
-      1,
-      2
-    ]
-  }
-},
-{
-  "model": "tasks.task",
-  "pk": 4,
-  "fields": {
-    "name": "Write README",
-    "description": "Add setup instructions, features list, and project screenshots",
-    "deadline": "2026-12-30T20:27:00Z",
-    "is_completed": true,
-    "priority": "high",
-    "task_type": 2,
-    "assignees": [
-      1
-    ]
-  }
-}
 ]

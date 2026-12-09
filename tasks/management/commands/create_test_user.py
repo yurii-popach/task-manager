@@ -18,6 +18,8 @@ class Command(BaseCommand):
         user.save()
 
         if created:
-            self.stdout.write(self.style.SUCCESS(f"Created test user '{username}'"))
+            msg = f"Created test user '{username}'"
+            self.stdout.write(self.style.SUCCESS(msg))
         else:
-            self.stdout.write(self.style.SUCCESS(f"Updated test user '{username}'"))
+            msg = f"Updated test user '{username}'"
+            self.stdout.write(self.style.SUCCESS(msg))
